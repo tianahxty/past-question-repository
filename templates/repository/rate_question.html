@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rate Past Question</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+</head>
+<body class="bg-light">
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="mb-3">Rate Past Question</h2>
+
+                        <h5>{{ question.course_code }} - {{ question.course_title }}</h5>
+
+                        <p class="text-muted">
+                            {{ question.university }} |
+                            {{ question.get_level_display }} |
+                            {{ question.get_semester_display }}
+                        </p>
+
+                        <hr>
+
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            {{ form.non_field_errors }}
+
+                            <div class="mb-3">
+                                <label for="{{ form.score.id_for_label }}"
+                                    class="form-label">
+                                    Your Rating
+                                </label>
+                                {{ form.score }}
+                                {{ form.score.errors }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="{{ form.comment.id_for_label }}"
+                                    class="form-label">
+                                    Your Review (Optional)
+                                </label>
+                                {{ form.comment }}
+                                {{ form.comment.errors }}
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                {% if form.instance.pk %}
+                                    Update Rating
+                                {% else %}
+                                    Submit Rating
+                                {% endif %}
+                            </button>
+                                
+                            
+
+                            <a href="{% url 'question_list' %}"
+                            class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
